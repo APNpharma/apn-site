@@ -104,10 +104,12 @@ header.site.scrolled{border-color:var(--trait);box-shadow:0 1px 18px -10px rgba(
 @media (prefers-reduced-motion:reduce){.hero-mark .orbit,.hero-mark img{animation:none}}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr}
-  .hero-mark{order:-1;justify-self:start;width:72px;margin-bottom:2px}
-  .hero-mark::before{inset:0;box-shadow:0 12px 24px -14px rgba(18,72,56,.35),inset 0 0 0 1px rgba(56,186,149,.18)}
-  .hero-mark .orbit{display:none}
-  .hero-mark img{width:52%;animation:none}
+  /* smartphone et tablette : même animation que sur ordinateur (orbite + flottement), symbole centré au-dessus du texte */
+  .hero-mark{order:-1;justify-self:center;width:min(34vw,140px);margin-bottom:0}
+  .hero-mark::before{box-shadow:0 18px 36px -20px rgba(18,72,56,.35),inset 0 0 0 1px rgba(56,186,149,.18)}
+  .hero-mark .orbit circle:first-child{stroke-width:2}
+  .hero-mark img{width:46%}
+  @keyframes apnFloat{50%{transform:translateY(-5px)}}
 }
 
 /* ─── Credo ────────────────────────────────────────────────── */
