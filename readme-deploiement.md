@@ -40,7 +40,7 @@ Réglez la notification par e-mail vers `contact@apnpharma.fr`
 ## À compléter avant la mise en ligne
 - [x] **Espace adhérent** : le bouton « Espace adhérent » (en-tête et pied de page) pointe vers le portail https://apn-espace.apnpharma.workers.dev/ ; l'ancienne page `espace-pharmacies.html` y redirige (301, voir `_redirects`).
       Ne fonctionnera que si l'accès Odoo est actif ; à surveiller tant que l'abonnement est expiré.
-- [ ] Vérifier le nombre d'officines (10) et de partenaires (14) affichés sur l'accueil.
+- [ ] Vérifier le nombre d'officines (10) et de partenaires (22+) affichés sur l'accueil.
 - [ ] Optionnel : ajouter un numéro de téléphone (footer / mentions légales).
 
 ## Modifier
