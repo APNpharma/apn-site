@@ -1,0 +1,113 @@
+[functions]
+
+  [functions.emails]
+  included_files = [
+    "./emails/**"
+  ]
+
+[build]
+publish = "."
+
+[[headers]]
+for = "/assets/*"
+
+  [headers.values]
+  Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*"
+
+  [headers.values]
+  X-Frame-Options = "SAMEORIGIN"
+  X-Content-Type-Options = "nosniff"
+  Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[redirects]]
+from = "/our-valeurs"
+to = "/#apropos"
+status = 301
+
+[[redirects]]
+from = "/about-us"
+to = "/#apropos"
+status = 301
+
+[[redirects]]
+from = "/partenaires"
+to = "/#partenaires"
+status = 301
+
+[[redirects]]
+from = "/espaces-adherents"
+to = "https://apn-espace.apnpharma.workers.dev/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/espace-adherents.html"
+to = "https://apn-espace.apnpharma.workers.dev/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/espace-adherents"
+to = "https://apn-espace.apnpharma.workers.dev/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/espace-pharmacies.html"
+to = "https://apn-espace.apnpharma.workers.dev/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/espace-pharmacies"
+to = "https://apn-espace.apnpharma.workers.dev/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/contactus"
+to = "/#contact"
+status = 301
+
+[[redirects]]
+from = "/contactus-thank-you"
+to = "/merci.html"
+status = 301
+
+[[redirects]]
+from = "/liens-utiles"
+to = "/liens-utiles.html"
+status = 301
+
+[[redirects]]
+from = "/mentions-legales"
+to = "/mentions-legales.html"
+status = 301
+
+[[redirects]]
+from = "/politiquedeconfidentialite"
+to = "/politique-confidentialite.html"
+status = 301
+
+[context]
+
+  [context.production]
+
+    [context.production.functions]
+
+      [context.production.functions.emails]
+      included_files = [
+        "./emails/**"
+      ]
+
+  [context.master]
+
+    [context.master.functions]
+
+      [context.master.functions.emails]
+      included_files = [
+        "./emails/**"
+      ]
