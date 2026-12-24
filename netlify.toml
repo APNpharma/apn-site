@@ -8,11 +8,13 @@
 [build]
 publish = "."
 
+# Le navigateur revérifie les fichiers à chaque visite (réponse 304 très légère si rien n'a changé) :
+# une mise à jour du style ou d'un logo est donc visible tout de suite.
 [[headers]]
 for = "/assets/*"
 
   [headers.values]
-  Cache-Control = "public, max-age=31536000, immutable"
+  Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
 for = "/*"
