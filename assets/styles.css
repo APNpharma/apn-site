@@ -1,4 +1,4 @@
-/* Polices hébergées sur le site (aucun appel à Google Fonts) — Inter et IBM Plex Mono : SIL Open Font License ;
+/* Polices hébergées sur le site (aucun appel à Google Fonts) — Inter : SIL Open Font License ;
    Nonchalance : Antoine Colombeau (Colorbean), Creative Commons BY 4.0 */
 @font-face{font-family:"Nonchalance";src:url(polices/nonchalance-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Nonchalance";src:url(polices/nonchalance-medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
@@ -7,9 +7,6 @@
 @font-face{font-family:"Inter";src:url(polices/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(polices/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(polices/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(polices/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(polices/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(polices/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
 /* ═══════════════════════════════════════════════════════════════
    APN PHARMA — feuille de style du site
@@ -29,7 +26,7 @@
 
   --display:"Nonchalance","Poppins",system-ui,sans-serif;
   --corps:"Inter",system-ui,sans-serif;
-  --data:"IBM Plex Mono",ui-monospace,monospace;
+  --data:var(--corps); /* petits libellés, dates, chiffres : même police que le texte */
 
   --max:1140px;
   --r:14px;
@@ -37,6 +34,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
+button,input,select,textarea{font-family:inherit}
 body{font-family:var(--corps);color:var(--encre);background:var(--papier);
   line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
@@ -50,7 +48,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-h
 h1{font-size:clamp(2.1rem,5.2vw,3.5rem)}
 h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}
 h3{font-size:clamp(1.15rem,2vw,1.4rem);letter-spacing:-.01em}
-.kicker{font-family:var(--data);font-size:.72rem;letter-spacing:.16em;
+.kicker{font-family:var(--data);font-size:.8rem;font-weight:600;letter-spacing:.08em;
   text-transform:uppercase;color:var(--vert-fonce)}
 .lead{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--gris);max-width:46ch}
 
@@ -86,7 +84,7 @@ header.site.scrolled{border-color:var(--trait);box-shadow:0 1px 18px -10px rgba(
    radial-gradient(60% 80% at 100% 0,var(--vert-clair) 0,transparent 60%),var(--papier);
   padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,72px);position:relative;overflow:hidden}
 .hero .wrap{position:relative}
-.hero .region{font-family:var(--data);font-size:.72rem;letter-spacing:.14em;
+.hero .region{font-family:var(--data);font-size:.8rem;font-weight:500;letter-spacing:.07em;
   text-transform:uppercase;color:var(--gris);margin-bottom:16px}
 .hero h1{max-width:16ch;margin:14px 0 20px}
 .hero .lead{max-width:52ch;font-size:clamp(1.05rem,1.6vw,1.25rem)}
@@ -137,7 +135,7 @@ header.site.scrolled{border-color:var(--trait);box-shadow:0 1px 18px -10px rgba(
 .stat .num{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5vw,3rem);
   line-height:1;letter-spacing:-.03em}
 .stat .num.v{color:var(--vert-fonce)} .stat .num.c{color:var(--cuivre)}
-.stat .lbl{font-family:var(--data);font-size:.74rem;letter-spacing:.08em;
+.stat .lbl{font-family:var(--data);font-size:.76rem;font-weight:500;letter-spacing:.05em;
   text-transform:uppercase;color:var(--gris);margin-top:10px;line-height:1.5}
 
 /* engagements / cartes */
@@ -223,13 +221,14 @@ footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;
   padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
 footer.site img.logo{height:30px;margin-bottom:16px}
 footer.site p{font-size:.9rem;max-width:34ch}
-footer.site h4{font-family:var(--data);font-size:.72rem;letter-spacing:.12em;
+footer.site h4{font-family:var(--data);font-size:.78rem;font-weight:600;letter-spacing:.07em;
   text-transform:uppercase;color:#8aa39a;margin-bottom:14px}
 footer.site ul{list-style:none;display:flex;flex-direction:column;gap:9px}
 footer.site a{color:#d7e0db;text-decoration:none;font-size:.92rem}
 footer.site a:hover{color:#fff}
 footer.site .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  padding-top:22px;font-family:var(--data);font-size:.72rem;color:#7f958c;line-height:1.7}
+  padding-top:22px;font-family:var(--data);font-size:.82rem;color:#8aa39a;line-height:1.7}
+footer.site .legal a{font-size:inherit}
 
 /* ─── Pages de contenu (légal) ─────────────────────────────── */
 .doc{max-width:760px}
@@ -415,7 +414,7 @@ footer.site .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap
 .tbl th{text-align:left;font-family:var(--data);font-size:.62rem;letter-spacing:.05em;
   text-transform:uppercase;color:var(--gris);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--trait)}
 .tbl td{padding:9px 10px;border-bottom:1px solid #eef2f0;color:var(--encre)}
-.tbl td.num{font-family:var(--data);text-align:right;white-space:nowrap}
+.tbl td.num{font-family:var(--data);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:600;
   padding:2px 9px;border-radius:999px}
 .pill.ok{background:#e4f3ec;color:#1f7d58}
